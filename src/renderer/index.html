@@ -104,10 +104,43 @@
           <p class="eyebrow" data-i18n="approvedEyebrow">Plan approved</p>
           <h1 id="approvedTitle" data-i18n="approvedTitle">Your app plan is saved</h1>
           <p data-i18n="approvedDescription">This plan is ready to pass to the internal app-building process.</p>
+          <div id="piBuildPanel" class="pi-build-panel" hidden>
+            <h2 data-i18n="buildWithPi">Build your app with Pi</h2>
+            <p data-i18n="piBuildDescription">Connect your OpenRouter account. Only free models are available. App files are saved in a new folder and are not run automatically.</p>
+            <p id="outputRootPath" class="output-root" role="status"></p>
+            <button id="connectPiButton" class="secondary-button" type="button" data-i18n="connectOpenRouter">Connect OpenRouter</button>
+            <div id="piAuthorizationStep" hidden>
+              <p data-i18n="piAuthorizationInstructions">Open the OpenRouter link, authorize, then paste the code shown there.</p>
+              <a id="openRouterAuthorizationLink" target="_blank" rel="noopener noreferrer" data-i18n="authorizeOpenRouter">Authorize with OpenRouter</a>
+              <label for="openRouterCode" data-i18n="openRouterCodeLabel">Paste the authorization code</label>
+              <input id="openRouterCode" type="text" autocomplete="off" />
+              <button id="finishOpenRouterLoginButton" class="secondary-button" type="button" data-i18n="finishOpenRouterLogin">Finish sign-in</button>
+            </div>
+            <div id="piModelStep" hidden>
+              <label for="freeModelSelect" data-i18n="freeModelLabel">Free OpenRouter model</label>
+              <select id="freeModelSelect"></select>
+              <button id="refreshFreeModelsButton" class="secondary-button" type="button" data-i18n="refreshFreeModels">Refresh free models</button>
+              <button id="generateAppButton" class="primary-button" type="button" data-i18n="generateAppWithPi" disabled>Generate app with Pi</button>
+              <button id="disconnectPiButton" class="text-button" type="button" data-i18n="forgetOpenRouter">Disconnect from this preview</button>
+            </div>
+            <p class="pi-tool-note" data-i18n="piNoToolsNote">Pi receives the approved plan and selected model only. No shell, browser, or file tools are enabled; generated code is not executed.</p>
+            <section id="piGenerationProgress" class="pi-generation-progress" aria-labelledby="piProgressTitle" hidden>
+              <h3 id="piProgressTitle" data-i18n="piProgressTitle">Pi generation progress</h3>
+              <ol id="piProgressLog" class="pi-progress-log" aria-live="polite"></ol>
+              <details id="piLiveOutputDetails" open>
+                <summary data-i18n="piLiveOutputTitle">Live response from Pi</summary>
+                <pre id="piLiveOutput" aria-live="off"></pre>
+              </details>
+            </section>
+            <p id="piWorkflowStatus" role="status" aria-live="polite"></p>
+            <a id="openGeneratedPreview" class="generated-preview-link" target="_blank" rel="noopener noreferrer" hidden data-i18n="openGeneratedPreview">Open generated preview</a>
+          </div>
+          <button id="exportPlanButton" class="secondary-button" type="button" data-i18n="downloadPlanForTest">Download plan for test app</button>
           <button id="startOverButton" class="secondary-button" type="button" data-i18n="createAnother">Create another plan</button>
         </div>
       </section>
     </main>
+    <script src="browser-bridge.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

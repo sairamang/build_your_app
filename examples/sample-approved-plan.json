@@ -1,0 +1,24 @@
+{
+  "title": "App plan",
+  "purpose": "A simple order tracker for a neighborhood shop",
+  "users": "Shop owners and staff",
+  "actions": [
+    "Record a new customer order",
+    "Review the order and mark it ready",
+    "Save order details for later"
+  ],
+  "screens": [
+    {
+      "name": "Orders",
+      "description": "See current customer orders."
+    },
+    {
+      "name": "New order",
+      "description": "Add the customer name and requested items."
+    },
+    {
+      "name": "Order details",
+      "description": "Review an order and mark its progress."
+    }
+  ]
+}

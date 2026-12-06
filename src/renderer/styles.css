@@ -192,7 +192,8 @@ p { line-height: 1.6; }
 .question-card label:first-child { margin-top: 0; }
 
 input,
-textarea {
+textarea,
+select {
   width: 100%;
   border: 1px solid #bdc8d6;
   border-radius: 9px;
@@ -289,4 +290,46 @@ textarea:focus {
   color: #19733e;
   font-size: 32px;
   font-weight: 800;
+}
+
+.pi-build-panel {
+  margin: 24px 0;
+  padding: 22px;
+  border: 1px solid #dde4ed;
+  border-radius: 14px;
+  background: #f4f7fb;
+  text-align: left;
+}
+
+.pi-build-panel h2 { margin-bottom: 8px; font-size: 20px; }
+.pi-build-panel label { display: block; margin: 16px 0 8px; font-weight: 700; }
+.pi-build-panel button { display: block; width: 100%; margin-top: 10px; }
+.pi-build-panel [hidden] { display: none !important; }
+.pi-build-panel a { display: inline-block; margin: 8px 0; color: #1d5cbb; }
+.pi-build-panel [role="status"] { overflow-wrap: anywhere; }
+.output-root { color: #66738a; font-size: 13px; }
+.generated-preview-link { display: inline-block; margin-top: 10px; font-weight: 700; }
+.pi-tool-note { color: #56657a; font-size: 13px; }
+.pi-generation-progress {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid #d5deea;
+  border-radius: 10px;
+  background: #fff;
+}
+.pi-generation-progress h3 { margin: 0 0 10px; font-size: 16px; }
+.pi-progress-log { margin: 0 0 16px; padding-left: 22px; }
+.pi-progress-log li { margin: 6px 0; overflow-wrap: anywhere; }
+.pi-generation-progress summary { cursor: pointer; font-weight: 700; }
+#piLiveOutput {
+  max-height: 360px;
+  overflow: auto;
+  padding: 14px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }

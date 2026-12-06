@@ -6,7 +6,9 @@
   "main": "src/main.js",
   "scripts": {
     "start": "electron .",
+    "start:browser": "node scripts/start-browser-preview.js",
     "test": "node --test",
+    "generate:test-app": "node scripts/generate-test-app.js",
     "dist": "electron-builder --win portable"
   },
   "build": {
@@ -26,5 +28,11 @@
   "devDependencies": {
     "electron": "^45.6.1",
     "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "1.8.0"
+  },
+  "overrides": {
+    "minimatch": "11.0.10"
   }
 }

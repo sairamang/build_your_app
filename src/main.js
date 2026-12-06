@@ -22,6 +22,7 @@ function createWindow() {
 
 ipcMain.handle("create-plan", (_event, answers, language) => createPlan(answers, language));
 ipcMain.handle("get-locale", (_event, language) => getLocale(language));
+ipcMain.handle("is-test-mode", () => !app.isPackaged);
 
 app.whenReady().then(() => {
   createWindow();
