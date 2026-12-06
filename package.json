@@ -1,0 +1,30 @@
+{
+  "name": "bya-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Plain-language app planning desktop prototype",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.bya.desktop",
+    "productName": "BYA",
+    "win": {
+      "target": "portable"
+    },
+    "artifactName": "BYA-${version}-portable.${ext}",
+    "files": [
+      "src/**/*",
+      "!src/**/*.test.js",
+      "assets/**/*",
+      "package.json"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  }
+}

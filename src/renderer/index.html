@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BYA</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="BYA home" data-i18n-aria-label="homeLabel">
+          <span class="brand-mark">BYA</span>
+          <span class="brand-name" data-i18n="appName">Build Your App</span>
+        </a>
+        <button id="backButton" class="text-button" type="button" data-i18n="back" hidden>Back</button>
+      </header>
+
+      <section id="languageView" class="view active" aria-labelledby="languageTitle">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="welcome">Welcome</p>
+          <h1 id="languageTitle" data-i18n="languageTitle">Choose your language</h1>
+          <p data-i18n="languageDescription">Choose a language for the questions and plan.</p>
+        </div>
+        <div id="languageGrid" class="language-grid" role="radiogroup"></div>
+        <div class="actions">
+          <button id="languageNext" class="primary-button" type="button" data-i18n="continue" disabled>Continue</button>
+        </div>
+      </section>
+
+      <section id="ideaView" class="view" aria-labelledby="ideaTitle">
+        <div class="progress"><span id="progressBar"></span></div>
+        <div class="step-layout">
+          <aside>
+            <p class="eyebrow" data-i18n="ideaEyebrow">Your idea</p>
+            <h2 id="ideaTitle" data-i18n="ideaTitle">What would you like the app to help with?</h2>
+            <p data-i18n="ideaDescription">Describe it in your own words. A few sentences are enough.</p>
+          </aside>
+          <form id="ideaForm" class="question-card">
+            <label for="idea" data-i18n="ideaLabel">My app idea</label>
+            <textarea id="idea" name="idea" rows="5" data-i18n-placeholder="ideaPlaceholder" placeholder="For example: Help my shop remember customer orders"></textarea>
+            <p id="ideaError" class="field-error" role="alert"></p>
+            <button class="primary-button" type="submit" data-i18n="continue">Continue</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="questionsView" class="view" aria-labelledby="questionsTitle">
+        <div class="progress"><span id="questionsProgress"></span></div>
+        <div class="step-layout">
+          <aside>
+            <p class="eyebrow" data-i18n="detailsEyebrow">A few details</p>
+            <h2 id="questionsTitle" data-i18n="questionsTitle">Help us understand it</h2>
+            <p data-i18n="questionsDescription">Short answers are perfect. You can change these later.</p>
+          </aside>
+          <form id="questionsForm" class="question-card">
+            <label for="people" data-i18n="peopleLabel">Who will use this app?</label>
+            <input id="people" name="people" data-i18n-placeholder="peoplePlaceholder" placeholder="For example: shop owners" />
+
+            <label for="mainAction" data-i18n="mainActionLabel">What should users do most often?</label>
+            <input id="mainAction" name="mainAction" data-i18n-placeholder="mainActionPlaceholder" placeholder="For example: record an order" />
+
+            <label for="location" data-i18n="locationLabel">Is there any place or location information to use?</label>
+            <input id="location" name="location" data-i18n-placeholder="optional" placeholder="Optional" />
+
+            <label for="mustHave" data-i18n="mustHaveLabel">What is most important to include?</label>
+            <textarea id="mustHave" name="mustHave" rows="3" data-i18n-placeholder="mustHavePlaceholder" placeholder="For example: it should work in simple phones"></textarea>
+
+            <button class="primary-button" type="submit" data-i18n="createPlan">Create my plan</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="planView" class="view" aria-labelledby="planTitle">
+        <div class="plan-header">
+          <div>
+            <p class="eyebrow" data-i18n="planEyebrow">Your plan</p>
+            <h1 id="planTitle" data-i18n="reviewTitle">Review your app</h1>
+          </div>
+          <button id="editButton" class="secondary-button" type="button" data-i18n="editDetails">Edit details</button>
+        </div>
+        <div class="plan-layout">
+          <article class="plan-card">
+            <h2 data-i18n="purpose">Purpose</h2>
+            <p id="planPurpose"></p>
+            <h2 data-i18n="planUsers">Who it is for</h2>
+            <p id="planUsers"></p>
+            <h2 data-i18n="planActions">What users can do</h2>
+            <ul id="planActions"></ul>
+          </article>
+          <article class="plan-card">
+            <h2 data-i18n="screens">Possible screens</h2>
+            <div id="planScreens"></div>
+          </article>
+        </div>
+        <div class="actions plan-actions">
+          <button id="approveButton" class="primary-button" type="button" data-i18n="approvePlan">Approve this plan</button>
+        </div>
+      </section>
+
+      <section id="approvedView" class="view" aria-labelledby="approvedTitle">
+        <div class="success-card">
+          <div class="success-mark" aria-hidden="true">✓</div>
+          <p class="eyebrow" data-i18n="approvedEyebrow">Plan approved</p>
+          <h1 id="approvedTitle" data-i18n="approvedTitle">Your app plan is saved</h1>
+          <p data-i18n="approvedDescription">This plan is ready to pass to the internal app-building process.</p>
+          <button id="startOverButton" class="secondary-button" type="button" data-i18n="createAnother">Create another plan</button>
+        </div>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
